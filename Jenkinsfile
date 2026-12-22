@@ -22,7 +22,7 @@ pipeline {
 
         stage('Backend Test') {
             steps {
-                bat 'cd backend && python -m pip install -r requirements-dev.txt && python -m pytest tests -v'
+                bat 'cd backend && py -m pip install -r requirements-dev.txt && py -m pytest tests -v'
             }
         }
 
@@ -39,7 +39,7 @@ pipeline {
                 // Requires SonarQube Scanner plugin + sonar-scanner tool configured in Jenkins,
                 // OR sonar-scanner available on PATH. Token comes from Jenkins credential, never hardcoded.
                 withSonarQubeEnv('SonarQube') {
-                    bat 'sonar-scanner -Dsonar.projectKey=nammafix -Dsonar.projectName=NammaFix'
+                    bat 'docker run --rm -v "%CD%:/usr/src" -w /usr/src -e SONAR_HOST_URL=http://host.docker.internal:9000 -e SONAR_TOKEN=%SONAR_AUTH_TOKEN% sonarsource/sonar-scanner-cli -Dsonar.projectKey=nammafix -Dsonar.projectName=NammaFix'
                 }
             }
         }
