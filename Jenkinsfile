@@ -22,13 +22,13 @@ pipeline {
 
         stage('Backend Test') {
             steps {
-                bat 'docker run --rm -v "%CD%\\backend:/app" -w /app python:3.12-slim sh -c "pip install -r requirements-dev.txt && python -m pytest tests -v"'
+                bat 'docker run --rm -v "%CD%\\backend:/app" -w /app python:3.12-slim sh -c "cp -r /app /tmp/app && cd /tmp/app && pip install -r requirements-dev.txt && python -m pytest tests -v"'
             }
         }
 
         stage('Frontend Build') {
             steps {
-                bat 'docker run --rm -v "%CD%\\frontend:/app" -w /app node:20-alpine sh -c "npm ci && npm run build"'
+                bat 'docker run --rm -v "%CD%\\frontend:/app" -w /app node:20-alpine sh -c "cp -r /app /tmp/app && cd /tmp/app && npm ci && npm run build"'
             }
         }
 
