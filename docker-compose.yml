@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    image: wildcode14/nammafix-backend:latest
+    container_name: nammafix-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_uploads:/app/uploads
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://127.0.0.1:8000
+    image: wildcode14/nammafix-frontend:latest
+    container_name: nammafix-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_uploads:
